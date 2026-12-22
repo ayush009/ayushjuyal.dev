@@ -319,3 +319,63 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     }
   });
 });
+
+/* =====================================================
+   ENHANCEMENTS
+   ===================================================== */
+
+/* ---- Mouse spotlight ---- */
+(function initSpotlight() {
+  const el = document.getElementById('spotlight');
+  if (!el || !hasFinePointer) return;
+  let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
+  let cx = tx, cy = ty;
+
+  document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+
+  const moveSpotlight = () => {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    el.style.left = cx + 'px';
+    el.style.top  = cy + 'px';
+    requestAnimationFrame(moveSpotlight);
+  };
+  moveSpotlight();
+})();
+
+/* ---- Card inner spotlight (CSS var --cx / --cy) ---- */
+document.querySelectorAll(
+  '.project-card, .stat-card, .skill-group, .timeline-card'
+).forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--cy', (e.clientY - r.top)  + 'px');
+  });
+});
+
+/* ---- Magnetic buttons ---- */
+document.querySelectorAll('.btn-primary, .btn-ghost, .btn-nav').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r  = btn.getBoundingClientRect();
+    const x  = (e.clientX - r.left - r.width  / 2) * 0.2;
+    const y  = (e.clientY - r.top  - r.height / 2) * 0.2;
+    btn.style.transform    = `translate(${x}px, ${y}px)`;
+    btn.style.transition   = 'transform 0.1s ease';
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform  = 'translate(0,0)';
+    btn.style.transition = 'transform 0.5s cubic-bezier(0.34,1.56,0.64,1)';
+  });
+});
+
+/* ---- Staggered reveal delays for grids ---- */
+document.querySelectorAll('.projects-grid .project-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 80) + 'ms';
+});
+document.querySelectorAll('.stats-grid .stat-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 100) + 'ms';
+});
+document.querySelectorAll('.skills-grid .skill-group').forEach((card, i) => {
+  card.style.transitionDelay = (i * 70) + 'ms';
+});

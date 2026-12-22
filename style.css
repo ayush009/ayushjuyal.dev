@@ -754,6 +754,233 @@ section { padding: 10rem 0; }
   .hero-name { letter-spacing: -2px; }
 }
 
+/* =====================================================
+   ENHANCEMENTS
+   ===================================================== */
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--accent2), var(--accent));
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Page-level mouse spotlight */
+#spotlight {
+  position: fixed; pointer-events: none; z-index: 1;
+  width: 80rem; height: 80rem; border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(0,212,255,0.04) 0%, transparent 65%);
+  transform: translate(-50%, -50%);
+  opacity: 0; transition: opacity 0.8s;
+}
+body:has(:hover) #spotlight { opacity: 1; }
+
+/* Grain noise overlay */
+.page-noise {
+  position: fixed; inset: 0; z-index: 9998;
+  pointer-events: none; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Aurora blobs */
+.aurora-blob {
+  position: absolute; border-radius: 50%;
+  pointer-events: none; z-index: 1;
+}
+.aurora-1 {
+  width: 60rem; height: 60rem;
+  background: radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%);
+  top: -20%; right: 0%;
+  filter: blur(50px);
+  animation: aurora-drift 24s ease-in-out infinite;
+}
+.aurora-2 {
+  width: 50rem; height: 50rem;
+  background: radial-gradient(circle, rgba(0,212,255,0.14) 0%, transparent 70%);
+  bottom: -5%; left: -5%;
+  filter: blur(60px);
+  animation: aurora-drift 30s ease-in-out infinite reverse;
+}
+.aurora-3 {
+  width: 38rem; height: 38rem;
+  background: radial-gradient(circle, rgba(6,255,165,0.1) 0%, transparent 70%);
+  top: 35%; left: 30%;
+  filter: blur(70px);
+  animation: aurora-drift 20s ease-in-out infinite 10s;
+}
+@keyframes aurora-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(4%, -6%) scale(1.1); }
+  50%  { transform: translate(-3%, 7%) scale(0.93); }
+  75%  { transform: translate(7%, 2%) scale(1.06); }
+}
+
+/* Animated gradient on .gradient-text */
+.gradient-text {
+  background: linear-gradient(135deg, #a855f7 0%, #3b82f6 33%, #22d3ee 66%, #a855f7 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-flow 5s linear infinite;
+}
+@keyframes gradient-flow {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Section tag shimmer */
+.section-tag { position: relative; overflow: hidden; }
+.section-tag::after {
+  content: '';
+  position: absolute; top: 0; left: -150%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.5), transparent);
+  animation: tag-shimmer 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes tag-shimmer {
+  0%        { left: -150%; }
+  60%, 100% { left: 220%;  }
+}
+
+/* Card inner spotlight — cursor tracked via JS --cx / --cy */
+.project-card::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(
+    280px circle at var(--cx, 50%) var(--cy, 50%),
+    rgba(0, 212, 255, 0.1),
+    transparent 70%
+  );
+}
+.project-card:hover::after { opacity: 1; }
+.project-card.featured::after {
+  background: radial-gradient(
+    280px circle at var(--cx, 50%) var(--cy, 50%),
+    rgba(124, 58, 237, 0.13),
+    transparent 70%
+  );
+}
+
+/* Stat-card and skill-group inner spotlight */
+.stat-card, .skill-group, .timeline-card {
+  --cx: 50%; --cy: 50%;
+}
+.stat-card::after, .skill-group::after, .timeline-card::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(
+    200px circle at var(--cx) var(--cy),
+    rgba(0, 212, 255, 0.07),
+    transparent 70%
+  );
+}
+.stat-card:hover::after,
+.skill-group:hover::after,
+.timeline-card:hover::after { opacity: 1; }
+
+/* Make stat-card, skill-group, timeline-card position:relative for ::after */
+.stat-card   { position: relative; overflow: hidden; }
+.skill-group { position: relative; overflow: hidden; }
+.timeline-card { position: relative; overflow: hidden; }
+
+/* Nav link animated underline */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute; bottom: 0.3rem; left: 1.6rem; right: 1.6rem;
+  height: 1.5px;
+  background: var(--gradient);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-link:hover::after, .nav-link.active::after {
+  transform: scaleX(1); transform-origin: left;
+}
+
+/* Animated stat card top border */
+.stat-card::before {
+  background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3), var(--accent2));
+  background-size: 300% 100%;
+  animation: border-flow 4s linear infinite;
+}
+@keyframes border-flow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* Timeline dot pulse ring */
+.timeline-dot {
+  position: absolute;
+}
+.timeline-dot::after {
+  content: '';
+  position: absolute; inset: -7px; border-radius: 50%;
+  border: 1.5px solid rgba(0, 212, 255, 0.35);
+  animation: dot-ring-pulse 2.5s ease-in-out infinite;
+}
+@keyframes dot-ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%       { transform: scale(1.5); opacity: 0; }
+}
+
+/* Scroll progress glowing dot at the tip */
+.scroll-progress::after {
+  content: '';
+  position: absolute; right: 0; top: 50%;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+  transform: translate(50%, -50%);
+  box-shadow: 0 0 8px var(--accent), 0 0 20px rgba(0,212,255,0.6);
+}
+
+/* Skill pill glow on hover */
+.skill-pills span:hover {
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.25);
+}
+
+/* Footer social glow on hover */
+.footer-links a:hover { text-shadow: 0 0 20px var(--accent); }
+
+/* Stat icon bounce on card hover */
+.stat-card:hover .stat-icon { animation: icon-bounce 0.5s ease; }
+@keyframes icon-bounce {
+  0%, 100% { transform: translateY(0); }
+  40%       { transform: translateY(-6px); }
+  70%       { transform: translateY(-2px); }
+}
+
+/* Hero badge shimmer */
+.hero-badge { position: relative; overflow: hidden; }
+.hero-badge::after {
+  content: '';
+  position: absolute; top: 0; left: -150%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: badge-shimmer 6s ease-in-out infinite;
+}
+@keyframes badge-shimmer {
+  0%        { left: -150%; }
+  70%, 100% { left: 200%;  }
+}
+
+/* Profile image second ring */
+.hero-img-container::after {
+  content: '';
+  position: absolute; inset: -16px; border-radius: 50%;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  animation: outer-ring-pulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes outer-ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50%       { transform: scale(1.05); opacity: 0.1; }
+}
+
 /* ---------- Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -763,5 +990,6 @@ section { padding: 10rem 0; }
     scroll-behavior: auto !important;
   }
   #typewriter::after { animation: none; }
+  .aurora-blob, .page-noise { display: none; }
 }
 
