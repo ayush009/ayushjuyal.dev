@@ -2,20 +2,30 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 
-Personal portfolio showcasing ML & NLP work, Streamlit apps, and selected projects.
+Personal portfolio — M.Sc. Data Science student at TU Braunschweig specialising in Knowledge Graphs, LLM Evaluation & AI Engineering.
 
-**Live site:** (enable GitHub Pages and paste the URL here)
+**Live site:** https://ayush009.github.io/ayushjuyal.dev/
 
 ---
 
 ## 🚀 Featured Projects
 
+### NeuroGraph XR — 3D/VR AI Learning Platform
+- Interactive 3D graph of 88 AI concepts with Windows VR mode (Godot 4 + OpenXR).
+- Graph-based retrieval passes facts to Llama 3.2 3B via a local voice tutor (Whisper).
+- **Code:** https://github.com/ayush009/NeuroGraph-XR
+
+### PlainSpeak — Clinical Care Intelligence Platform
+- Transcribes consultations and generates PDF-grounded discharge summaries (GPT-4o, Gemini, Groq).
+- Speaker diarisation + caregiver Q&A; deployed via Docker on Render (CI/CD).
+- **Code:** https://github.com/ayush009/PlainSpeak
+
 ### DriveWorth — Used-Car Price Prediction
-- Streamlit app with XGBoost/RandomForest/CatBoost and SHAP explainability.
+- XGBoost / RandomForest / CatBoost ensemble, R² ≈ 0.91, SHAP explainability.
 - **Live:** https://used-car-price-prediction-25u64zprg295v29cp2nruw.streamlit.app/
 - **Code:** https://github.com/ayush009/used-car-price-prediction
 
-### “36 Questions of Love” — NLP Classifier
+### "36 Questions of Love" — NLP Classifier
 - TF-IDF + MultinomialNB & RandomForest; accuracy, reports, and confusion matrices.
 - **Live:** https://nlp-feedback-analyzer-qfb7bs2p97snmj86n6mwcg.streamlit.app/
 - **Code:** https://github.com/ayush009/nlp-feedback-analyzer
@@ -23,48 +33,33 @@ Personal portfolio showcasing ML & NLP work, Streamlit apps, and selected projec
 ---
 
 ## 🛠 Tech
-- HTML, CSS, JavaScript  
+- HTML · CSS · Vanilla JavaScript (no build step)
+- Glassmorphism design, neural-network particle canvas, scroll-triggered animations
 - Contact form via **Formspree**
 
 ---
 
 ## 📦 Structure
 
-
-/images # screenshots & assets
-index.html # main page
-style.css # styles
-script.js # interactions (routing, carousel, etc.)
-thanks.html # post-submit thank-you page
-
+```
+/images        # screenshots & assets
+index.html     # main page
+style.css      # styles
+script.js      # interactions & animations
+thanks.html    # post-submit thank-you page
+```
 
 ---
 
 ## 🔧 Local Development
-Just open `index.html` in your browser (no build step required).
+
+Just open `index.html` in your browser — no build step required.
 
 ---
 
 ## 📄 License
-This project is licensed under the **MIT License**.
 
+This project is licensed under the **MIT License**.  
 Copyright (c) 2025 Ayush Juyal
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the “Software”), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
