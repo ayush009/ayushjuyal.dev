@@ -260,10 +260,16 @@
         <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
       </div>
 
+      <div class="project-filters">
+        <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+        <button type="button" class="filter-btn" data-filter="llm">LLM &amp; RAG</button>
+        <button type="button" class="filter-btn" data-filter="ml">ML &amp; Data</button>
+      </div>
+
       <div class="projects-grid">
 
         <!-- NeuroGraph XR — featured -->
-        <div class="project-card featured" data-animate>
+        <div class="project-card featured" data-animate data-category="llm">
           <div class="project-glow"></div>
           <div class="project-header">
             <div class="project-icon"><i class="bx bx-network-chart"></i></div>
@@ -286,7 +292,7 @@
         </div>
 
         <!-- PlainSpeak -->
-        <div class="project-card" data-animate>
+        <div class="project-card" data-animate data-category="llm">
           <div class="project-glow"></div>
           <div class="project-header">
             <div class="project-icon"><i class="bx bx-microphone"></i></div>
@@ -308,7 +314,7 @@
         </div>
 
         <!-- DriveWorth -->
-        <div class="project-card" data-animate>
+        <div class="project-card" data-animate data-category="ml">
           <div class="project-glow"></div>
           <div class="project-header">
             <div class="project-icon"><i class="bx bx-car"></i></div>
@@ -330,7 +336,7 @@
         </div>
 
         <!-- Cura -->
-        <div class="project-card" data-animate>
+        <div class="project-card" data-animate data-category="llm">
           <div class="project-glow"></div>
           <div class="project-header">
             <div class="project-icon"><i class="bx bx-heart"></i></div>
@@ -349,7 +355,7 @@
         </div>
 
         <!-- NLP Classifier -->
-        <div class="project-card" data-animate>
+        <div class="project-card" data-animate data-category="ml">
           <div class="project-glow"></div>
           <div class="project-header">
             <div class="project-icon"><i class="bx bx-brain"></i></div>
@@ -371,7 +377,7 @@
         </div>
 
         <!-- Explainable AI -->
-        <div class="project-card" data-animate>
+        <div class="project-card" data-animate data-category="ml">
           <div class="project-glow"></div>
           <div class="project-header">
             <div class="project-icon"><i class="bx bx-analyse"></i></div>
@@ -459,13 +465,14 @@
           </p>
 
           <div class="contact-links">
-            <a href="mailto:aayushjuyal0@gmail.com" class="contact-link">
+            <div class="contact-link copy-email-trigger" data-copy="aayushjuyal0@gmail.com" role="button" tabindex="0" aria-label="Copy email address">
               <div class="contact-link-icon"><i class="bx bxl-gmail"></i></div>
               <div>
-                <span class="contact-link-label">Email</span>
+                <span class="contact-link-label">Email — click to copy</span>
                 <span class="contact-link-val">aayushjuyal0@gmail.com</span>
               </div>
-            </a>
+              <i class="bx bx-copy copy-hint"></i>
+            </div>
             <a href="https://www.linkedin.com/in/ayushjuyal1" target="_blank" rel="noopener" class="contact-link">
               <div class="contact-link-icon"><i class="bx bxl-linkedin"></i></div>
               <div>
@@ -529,6 +536,27 @@
       </div>
     </div>
   </footer>
+
+  <!-- Side nav dots -->
+  <nav class="side-nav" id="side-nav" aria-label="Section navigation">
+    <a class="side-dot" href="#home"       data-label="Home"       aria-label="Go to Home"></a>
+    <a class="side-dot" href="#about"      data-label="Stats"      aria-label="Go to Stats"></a>
+    <a class="side-dot" href="#experience" data-label="Experience" aria-label="Go to Experience"></a>
+    <a class="side-dot" href="#projects"   data-label="Projects"   aria-label="Go to Projects"></a>
+    <a class="side-dot" href="#skills"     data-label="Skills"     aria-label="Go to Skills"></a>
+    <a class="side-dot" href="#contact"    data-label="Contact"    aria-label="Go to Contact"></a>
+  </nav>
+
+  <!-- Back to top -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Scroll to top">
+    <i class="bx bx-chevrons-up"></i>
+  </button>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <i class="bx bx-check-circle"></i>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
 
   <script src="script.js"></script>
 </body>

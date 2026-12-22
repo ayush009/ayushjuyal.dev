@@ -379,3 +379,90 @@ document.querySelectorAll('.stats-grid .stat-card').forEach((card, i) => {
 document.querySelectorAll('.skills-grid .skill-group').forEach((card, i) => {
   card.style.transitionDelay = (i * 70) + 'ms';
 });
+
+/* =====================================================
+   UX ENHANCEMENTS — Filters, Side Nav, Back-to-Top, Toast
+   ===================================================== */
+
+/* ---- Project Filter ---- */
+(function initFilter() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  if (!filterBtns.length) return;
+
+  function filterProjects(category) {
+    document.querySelectorAll('.project-card').forEach(card => {
+      const matches = category === 'all' || card.dataset.category === category;
+      card.classList.toggle('filter-hide', !matches);
+    });
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterProjects(btn.dataset.filter);
+    });
+  });
+})();
+
+/* ---- Side Nav Dots ---- */
+(function initSideNav() {
+  const dots = document.querySelectorAll('.side-dot');
+  if (!dots.length) return;
+
+  function updateSideDots() {
+    let current = '';
+    document.querySelectorAll('section[id]').forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 320) current = sec.id;
+    });
+    dots.forEach(d => d.classList.toggle('active', d.getAttribute('href') === '#' + current));
+  }
+
+  window.addEventListener('scroll', updateSideDots, { passive: true });
+  updateSideDots();
+})();
+
+/* ---- Back to Top ---- */
+(function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 500);
+  }, { passive: true });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+
+/* ---- Copy Email + Toast ---- */
+(function initCopyEmail() {
+  const triggers = document.querySelectorAll('[data-copy]');
+  const toast    = document.getElementById('toast');
+  const toastMsg = document.getElementById('toast-msg');
+  let timer;
+
+  function showToast(msg) {
+    if (!toast) return;
+    if (toastMsg) toastMsg.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  triggers.forEach(el => {
+    el.addEventListener('click', async () => {
+      const text = el.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Email copied to clipboard!');
+      } catch {
+        showToast('aayushjuyal0@gmail.com');
+      }
+    });
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  });
+})();
