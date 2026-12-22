@@ -1,505 +1,522 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayush Juyal — ML & NLP | Portfolio</title>
-  <meta name="description"
-    content="Portfolio of Ayush Juyal — Data Scientist (ML & NLP). Streamlit apps, explainable AI, and end-to-end ML projects." />
+  <title>Ayush Juyal — AI Engineer | Knowledge Graphs & LLM Evaluation</title>
+  <meta name="description" content="Ayush Juyal — M.Sc. Data Science at TU Braunschweig. Building graph-grounded LLM systems, RAG pipelines, and explainable AI with zero hallucinations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .muted-note {
-      display: inline-flex;
-      align-items: center;
-      gap: .6rem;
-      font-size: 1.4rem;
-      color: #ffffff80;
-      background: var(--second-bg-color);
-      padding: .8rem 1rem;
-      border-radius: .6rem
-    }
-
-    .muted-note i {
-      font-size: 1.8rem;
-      color: #ffffff66
-    }
-
-    .hero-sci a i {
-      font-size: 2.2rem
-    }
-  </style>
 </head>
-
 <body>
-  <!-- header -->
-  <header class="active">
-    <a href="#home" class="logo">Portfolio.</a>
-    <i class="bx bx-menu" id="menu-icon" aria-label="Menu" role="button" tabindex="0"></i>
-    <nav>
-      <a href="#home" class="active">Home</a>
-      <a href="#services">Services</a>
-      <a href="#resume">Resume</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
 
-  <!-- intro bars -->
-  <div class="bars-box active" aria-hidden="true">
-    <div class="bar" style="--i:6"></div>
-    <div class="bar" style="--i:5"></div>
-    <div class="bar" style="--i:4"></div>
-    <div class="bar" style="--i:3"></div>
-    <div class="bar" style="--i:2"></div>
-    <div class="bar" style="--i:1"></div>
-  </div>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
 
-  <!-- home -->
-  <section class="home active" id="home">
-    <div class="home-detail">
-      <h1>Ayush Juyal</h1>
-      <h2>I'm a Data Scientist (ML & NLP)</h2>
-      <p>
-        M.Sc. Data Science student at TU Braunschweig with hands-on experience building and deploying ML apps — from
-        TF-IDF text classifiers to explainable computer vision and a full-stack price-prediction app.
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <a href="#home" class="nav-logo">AJ<span>.</span></a>
+    <div class="nav-links" id="nav-links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <a href="AYUSH_CV1.pdf" class="btn-nav" download>Download CV</a>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <canvas id="neural-canvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for Working Student &amp; Internship roles
+      </div>
+
+      <h1 class="hero-name">
+        Ayush<br><span class="gradient-text">Juyal</span>
+      </h1>
+
+      <div class="hero-subtitle">
+        <span id="typewriter"></span>
+      </div>
+
+      <p class="hero-desc">
+        M.Sc. Data Science @ TU Braunschweig · Building graph-grounded LLM systems
+        with <strong>0 wrong answers</strong> in 158-question evaluations,
+        RAG pipelines &amp; explainable AI.
       </p>
-      <div class="btn-sci">
-        <a href="AYUSH_CV1.pdf" class="btn" download>Download CV</a>
-        <div class="sci hero-sci">
-          <a href="mailto:aayushjuyal0@gmail.com" aria-label="Email"><i class="bx bxl-gmail"></i></a>
-          <a href="https://github.com/ayush009" target="_blank" rel="noopener" aria-label="GitHub"><i
-              class="bx bxl-github"></i></a>
-          <a href="https://www.linkedin.com/in/ayushjuyal1" target="_blank" rel="noopener" aria-label="LinkedIn"><i
-              class="bx bxl-linkedin"></i></a>
-          <a href="https://www.xing.com/profile/Ayush_Juyal/web_profiles?nwt_nav=profile_icon&sc_o=navigation_profile_icon"
-            target="_blank" rel="noopener" aria-label="Xing"><i class="bx bxl-xing"></i></a>
-        </div>
-      </div>
-    </div>
 
-    <div class="home-img">
-      <div class="img-box">
-        <div class="img-item">
-          <img src="AyushLinkdln.jpg" alt="Portrait of Ayush Juyal" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- services -->
-  <section class="services" id="services">
-    <h2 class="heading">My <span>Services</span></h2>
-    <div class="services-container">
-      <!-- Machine Learning & NLP -->
-      <div class="services-box">
-        <div class="icon">
-          <i class="bx bx-brain"></i>
-          <a href="https://nlp-feedback-analyzer-qfb7bs2p97snmj86n6mwcg.streamlit.app/" target="_blank" rel="noopener"
-            aria-label="Open NLP app">
-            <i class="bx bx-right-arrow-alt"></i>
-          </a>
-        </div>
-        <h3>Machine Learning & NLP</h3>
-        <p>End-to-end text pipelines with TF-IDF, scikit-learn (MultinomialNB, RandomForest), metrics (accuracy,
-          confusion matrix, report), and model packaging to <code>.pkl</code>.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-ghost">Let's Talk</a>
       </div>
 
-      <!-- ML Apps & Deployment -->
-      <div class="services-box">
-        <div class="icon">
-          <i class="bx bx-rocket"></i>
-          <a href="https://used-car-price-prediction-25u64zprg295v29cp2nruw.streamlit.app/" target="_blank"
-            rel="noopener" aria-label="Open DriveWorth app">
-            <i class="bx bx-right-arrow-alt"></i>
-          </a>
-        </div>
-        <h3>ML Apps & Deployment</h3>
-        <p>Streamlit/Flask frontends, clean UX for real-time predictions, environment management, and deployment to
-          Streamlit Cloud.</p>
-      </div>
-
-      <!-- Data Engineering -->
-      <div class="services-box">
-        <div class="icon">
-          <i class="bx bx-data"></i>
-          <a href="#portfolio" aria-label="See data projects in portfolio">
-            <i class="bx bx-right-arrow-alt"></i>
-          </a>
-        </div>
-        <h3>Data Engineering</h3>
-        <p>EDA, preprocessing, feature engineering, and reproducible project structure with version control best
-          practices.</p>
-      </div>
-
-      <!-- Explainable AI -->
-      <div class="services-box">
-        <div class="icon">
-          <i class="bx bx-analyse"></i>
-          <a href="https://github.com/ayush009/Explainable-ai-GradCam" target="_blank" rel="noopener"
-            aria-label="Open Explainable AI repo">
-            <i class="bx bx-right-arrow-alt"></i>
-          </a>
-        </div>
-        <h3>Explainable AI</h3>
-        <p>Transparency with SHAP, Grad-CAM, and RISE — clear visuals & stakeholder-friendly reporting.</p>
-      </div>
-
-      <!-- Visualization & Reporting -->
-      <div class="services-box">
-        <div class="icon">
-          <i class="bx bx-bar-chart-alt-2"></i>
-          <a href="viz.html" aria-label="Open Visualization samples">
-            <i class="bx bx-right-arrow-alt"></i>
-          </a>
-        </div>
-        <h3>Visualization & Reporting</h3>
-        <p>Tell the story behind your metrics.</p>
-        <ul class="mini-list">
-          <li>Before/after impact dashboards</li>
-          <li>Error analysis deep-dive</li>
-          <li>SHAP summary & force plots</li>
-          <li>Export to PDF/PNG + exec summary</li>
-        </ul>
-        <a class="card-cta" href="viz.html">
-          <i class='bx bx-right-arrow-alt'></i><span>See a sample</span>
+      <div class="hero-socials">
+        <a href="mailto:aayushjuyal0@gmail.com" aria-label="Email">
+          <i class="bx bxl-gmail"></i>
+        </a>
+        <a href="https://github.com/ayush009" target="_blank" rel="noopener" aria-label="GitHub">
+          <i class="bx bxl-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/ayushjuyal1" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <i class="bx bxl-linkedin"></i>
         </a>
       </div>
+    </div>
 
-      <!-- Software Engineering -->
-      <div class="services-box">
-        <div class="icon">
-          <i class="bx bx-code-block"></i>
-          <a href="https://github.com/ayush009/PaymentProcessingTask1" target="_blank" rel="noopener"
-            aria-label="Open Software Engineering repo">
-            <i class="bx bx-right-arrow-alt"></i>
-          </a>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <div class="hero-img-ring"></div>
+        <div class="hero-img-container">
+          <img src="AyushLinkdln.jpg" alt="Ayush Juyal" />
         </div>
-        <h3>Software Engineering</h3>
-        <p>Agile teamwork, testing, documentation; Java/C#/.NET foundations and Git workflows.</p>
+        <div class="float-badge float-1">
+          <span class="float-icon">🧠</span><span>LLM Evaluation</span>
+        </div>
+        <div class="float-badge float-2">
+          <span class="float-icon">📊</span><span>R² = 0.9968</span>
+        </div>
+        <div class="float-badge float-3">
+          <span class="float-icon">🔗</span><span>Knowledge Graphs</span>
+        </div>
       </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
     </div>
   </section>
 
-  <!-- resume -->
-  <section class="resume" id="resume">
-    <div class="resume-container">
-      <div class="resume-box">
-        <h2>Why Hire Me?</h2>
-        <p class="desc">
-          Hands-on ML/NLP with shipped apps, explainability, and a solid software-engineering base. Comfortable turning
-          ideas into reliable, user-facing tools.
-        </p>
-        <button class="resume-btn active">Experience</button>
-        <button class="resume-btn">Education</button>
-        <button class="resume-btn">Skills</button>
-        <button class="resume-btn">About Me</button>
-      </div>
-
-      <div class="resume-box">
-        <!-- Experience -->
-        <div class="resume-detail experience active">
-          <h2 class="heading">My <span>Experience</span></h2>
-          <p class="desc">Projects and industry exposure focused on scalable ML and readable code.</p>
-          <div class="resume-list">
-            <div class="resume-item">
-              <p class="year">2020 – 2021</p>
-              <h3>Programmer Analyst Trainee</h3>
-              <p class="company">Cognizant Technology Solutions</p>
-              <p>Optimized SQL in large databases (runtime ↓ ~30%). Supported .NET/React projects and backend ops for a
-                US ISP.</p>
-            </div>
-
-            <div class="resume-item">
-              <p class="year">2025</p>
-              <h3>DriveWorth — Used-Car Price Prediction</h3>
-              <p class="company">Streamlit app (XGBoost/RandomForest/CatBoost)</p>
-              <p>R² ≈ 0.91 with owner-correction logic, SHAP explainability, and live INR→EUR FX; polished UI &
-                deployment.</p>
-            </div>
-
-            <div class="resume-item">
-              <p class="year">2025</p>
-              <h3>“36 Questions of Love” — NLP Classifier</h3>
-              <p class="company">End-to-end text classification app</p>
-              <p>
-                Designed and trained <strong>Multinomial Naive Bayes</strong> and <strong>Random Forest</strong> to
-                predict speakers’ responses using TF-IDF features. Evaluated with accuracy, confusion matrices, and
-                classification reports. Built an interactive <strong>Streamlit</strong> web app for real-time
-                predictions & model evaluation. Managed environments and version control (Git/GitHub), and deployed on
-                Streamlit Cloud.
-              </p>
-            </div>
-
-            <div class="resume-item">
-              <p class="year">2025</p>
-              <h3>Explainable AI for Vision</h3>
-              <p class="company">Grad-CAM / RISE / SHAP</p>
-              <p>Developed visual interpretations for deep CNNs in a research/cluster setup; improved transparency in
-                image classification.</p>
-            </div>
-          </div>
+  <!-- ===== STATS ===== -->
+  <section class="stats-section" id="about">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card" data-count="49" data-suffix="/50">
+          <div class="stat-icon"><i class="bx bx-check-shield"></i></div>
+          <div class="stat-num"><span class="count">0</span><span class="stat-unit">/50</span></div>
+          <div class="stat-label">LLM Answers Correct</div>
+          <div class="stat-sub">vs. 10/50 baseline</div>
         </div>
-
-        <!-- Education -->
-        <div class="resume-detail education">
-          <h2 class="heading">My <span>Education</span></h2>
-          <p class="desc">Academic training spanning ML, NLP, big data, and software engineering.</p>
-          <div class="resume-list">
-            <div class="resume-item">
-              <p class="year">2023 – 2026</p>
-              <h3>M.Sc. in Data Science</h3>
-              <p class="company">Technische Universität Braunschweig, Germany</p>
-              <p>Built NLP classifier app (Python/Streamlit). Optimized explainable AI models (Grad-CAM/RISE/SHAP).</p>
-            </div>
-
-            <div class="resume-item">
-              <p class="year">2016 – 2020</p>
-              <h3>B.Tech. in Computer Science (Big Data Analytics)</h3>
-              <p class="company">Graphic Era University, India</p>
-              <p>Java EE Student Management System (MVC); ML mini-project on Iris classification.</p>
-            </div>
-          </div>
+        <div class="stat-card" data-count="0" data-suffix="wrong">
+          <div class="stat-icon"><i class="bx bx-award"></i></div>
+          <div class="stat-num"><span class="count">0</span><span class="stat-unit"> wrong</span></div>
+          <div class="stat-label">In 158-Q Recheck</div>
+          <div class="stat-sub">Graph-grounded LLM</div>
         </div>
-
-        <!-- Skills -->
-        <div class="resume-detail skills">
-          <h2 class="heading">My <span>Skills</span></h2>
-          <p class="desc">Daily drivers & tools I’m comfortable with.</p>
-          <div class="resume-list">
-            <div class="resume-item"><i class="bx bxl-python"></i><span>Python</span></div>
-            <div class="resume-item"><i class="bx bx-data"></i><span>SQL</span></div>
-            <div class="resume-item"><i class="bx bxl-java"></i><span>Java</span></div>
-            <div class="resume-item"><i class="bx bxl-microsoft"></i><span>C# / .NET</span></div>
-            <div class="resume-item"><i class="bx bx-network-chart"></i><span>ML / scikit-learn</span></div>
-            <div class="resume-item"><i class="bx bx-brain"></i><span>NLP (TF-IDF, MultinomialNB, RF)</span></div>
-            <div class="resume-item"><i class="bx bx-analyse"></i><span>Explainable AI (SHAP, Grad-CAM, RISE)</span>
-            </div>
-            <div class="resume-item"><i class="bx bx-grid-alt"></i><span>Pandas / NumPy</span></div>
-            <div class="resume-item"><i class="bx bx-bar-chart-alt-2"></i><span>Tableau / Viz</span></div>
-            <div class="resume-item"><i class="bx bx-cloud"></i><span>AWS (basics)</span></div>
-            <div class="resume-item"><i class="bx bx-git-branch"></i><span>Git & GitHub</span></div>
-            <div class="resume-item"><i class="bx bx-cog"></i><span>Agile, Testing, Deploy</span></div>
-          </div>
+        <div class="stat-card" data-count="91" data-suffix="%">
+          <div class="stat-icon"><i class="bx bx-trending-up"></i></div>
+          <div class="stat-num"><span class="count">0</span><span class="stat-unit">%</span></div>
+          <div class="stat-label">R² DriveWorth</div>
+          <div class="stat-sub">XGBoost price prediction</div>
         </div>
-
-        <!-- About -->
-        <div class="resume-detail about">
-          <h2 class="heading">About <span>Me</span></h2>
-          <p class="desc">
-            Motivated by practical, user-centered AI. Currently exploring GenAI assistants (DataGenie) that blend LLMs
-            with rule-based reasoning for automated data exploration and visualization.
-          </p>
-          <div class="resume-list">
-            <div class="resume-item">
-              <p>Name<span>Ayush Juyal</span></p>
-            </div>
-            <div class="resume-item">
-              <p>City<span>Braunschweig, Germany</span></p>
-            </div>
-            <div class="resume-item">
-              <p>Work Auth<span>Student (20 hrs/week)</span></p>
-            </div>
-            <div class="resume-item">
-              <p>Languages<span>English, German (A2→B1)</span></p>
-            </div>
-            <div class="resume-item">
-              <p>Interests<span>Conversational AI, GenAI</span></p>
-            </div>
-          </div>
+        <div class="stat-card" data-count="85" data-suffix="fps">
+          <div class="stat-icon"><i class="bx bx-game"></i></div>
+          <div class="stat-num"><span class="count">0</span><span class="stat-unit"> fps</span></div>
+          <div class="stat-label">VR Viewer Optimised</div>
+          <div class="stat-sub">4.5M-triangle scene</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- portfolio -->
-  <section class="portfolio" id="portfolio">
-    <h2 class="heading">Latest <span>Projects</span></h2>
-    <div class="portfolio-container">
-      <!-- left column -->
-      <div class="portfolio-box">
-        <div class="portfolio-detail active">
-          <p class="numb">01</p>
-          <h3>DriveWorth — Used-Car Price Prediction (2025)</h3>
-          <p>
-            Full-stack ML app with XGBoost/RandomForest/CatBoost (R² ≈ 0.91), owner-correction logic, SHAP
-            explainability, and live INR→EUR rates in a polished Streamlit UI.
-          </p>
-          <div class="tech">
-            <p>Python · Streamlit · scikit-learn · SHAP</p>
-          </div>
-          <div class="live-github">
-            <a href="https://used-car-price-prediction-25u64zprg295v29cp2nruw.streamlit.app/" target="_blank"
-              rel="noopener">
-              <i class="bx bx-arrow-back"></i><span>Live Demo</span>
-            </a>
-            <a href="https://github.com/ayush009/used-car-price-prediction" target="_blank" rel="noopener">
-              <i class="bx bxl-github"></i><span>GitHub</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="portfolio-detail">
-          <p class="numb">02</p>
-          <h3>“36 Questions of Love” — NLP Classifier (2025)</h3>
-          <p>Streamlit NLP app using TF-IDF + MultinomialNB & RandomForest with accuracy/CM/report, clean project
-            structure and deployment.</p>
-          <div class="tech">
-            <p>Python · scikit-learn · TF-IDF · MultinomialNB · RandomForest · Streamlit</p>
-          </div>
-          <div class="live-github">
-            <a href="https://nlp-feedback-analyzer-qfb7bs2p97snmj86n6mwcg.streamlit.app/" target="_blank"
-              rel="noopener">
-              <i class="bx bx-arrow-back"></i><span>Live Demo</span>
-            </a>
-            <a href="https://github.com/ayush009/nlp-feedback-analyzer" target="_blank" rel="noopener">
-              <i class="bx bxl-github"></i><span>GitHub</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="portfolio-detail">
-          <p class="numb">03</p>
-          <h3>Explainable AI for Vision (2025)</h3>
-          <p>Grad-CAM, RISE and SHAP visual interpretations for CNNs to improve transparency of image classification.
-          </p>
-          <div class="tech">
-            <p>Python · Computer Vision · Explainability</p>
-          </div>
-          <div class="live-github">
-            <a href="https://github.com/ayush009/Explainable-ai-GradCam" target="_blank" rel="noopener">
-              <i class="bx bxl-github"></i><span>GitHub</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="portfolio-detail">
-          <p class="numb">04</p>
-          <h3>DataGenie (WIP) (2025)</h3>
-          <p>GenAI analytics assistant that combines LLMs with rule-based reasoning to automate data exploration and
-            visualization.</p>
-          <div class="tech">
-            <p>Python · LLMs · Prompting</p>
-          </div>
-        </div>
+  <!-- ===== EXPERIENCE TIMELINE ===== -->
+  <section class="experience" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Journey</p>
+        <h2 class="section-title">Experience &amp; <span class="gradient-text">Education</span></h2>
       </div>
 
-      <!-- right column: screenshots carousel -->
-      <div class="portfolio-box">
-        <div class="portfolio-carousel">
-          <div class="img-slide">
-            <div class="img-item"><img src="images/DriveWorth.png" alt="DriveWorth Streamlit app screenshot" /></div>
-            <div class="img-item"><img src="images/Metrics%20Report.png" alt="NLP classifier metrics / report" /></div>
-            <div class="img-item"><img src="images/sample1_class14_saliency.png"
-                alt="Grad-CAM / RISE saliency heatmap" /></div>
+      <div class="timeline">
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <span class="timeline-date">Dec 2025 – Dec 2026</span>
+              <span class="timeline-type work">Work</span>
+            </div>
+            <h3>Working Student – Technology Scouting &amp; MR/VR</h3>
+            <p class="timeline-company"><i class="bx bx-buildings"></i> Aerodata AG · Braunschweig, Germany</p>
+            <ul class="timeline-bullets">
+              <li>Built graph-grounded LLM assistant for CAD/PLM data: <strong>49/50 correct</strong> vs 10/50 baseline, <strong>0 wrong answers</strong> in 158-question recheck</li>
+              <li>Automated CAD-to-PLM data-integration pipeline — found 8 discrepancies</li>
+              <li>Optimised 4.5M-triangle VR viewer to <strong>~85 fps</strong></li>
+            </ul>
+            <div class="timeline-tags">
+              <span>LLM</span><span>Knowledge Graphs</span><span>RAG</span><span>VR/MR</span><span>Godot</span>
+            </div>
           </div>
         </div>
-        <div class="navigation">
-          <button class="arrow-left disabled" aria-label="Previous project"><i class="bx bx-chevron-left"></i></button>
-          <button class="arrow-right" aria-label="Next project"><i class="bx bx-chevron-right"></i></button>
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <span class="timeline-date">Jan – Jun 2026</span>
+              <span class="timeline-type hiwi">HiWi</span>
+            </div>
+            <h3>Student Research Assistant – Data Science &amp; ML</h3>
+            <p class="timeline-company"><i class="bx bx-buildings"></i> Institute of Particle Technology (iPAT), TU Braunschweig</p>
+            <ul class="timeline-bullets">
+              <li>Improved symbolic regression: <strong>R² 0.59 → 0.86</strong>, runtime <strong>386 s → 118 s</strong></li>
+              <li>Near-full equation recovery on physics benchmarks: <strong>F1 = 1.00, R² = 0.9968</strong></li>
+              <li>Built synthetic benchmarking tools for reproducible evaluation</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Python</span><span>Symbolic Regression</span><span>scikit-learn</span><span>MLflow</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <span class="timeline-date">Oct 2023 – Oct 2027</span>
+              <span class="timeline-type edu">Education</span>
+            </div>
+            <h3>M.Sc. in Data Science</h3>
+            <p class="timeline-company"><i class="bx bx-graduation"></i> Technische Universität Braunschweig, Germany</p>
+            <ul class="timeline-bullets">
+              <li>Focus: Knowledge graphs, RAG, LLM evaluation, Explainable AI</li>
+              <li>Stack: PyTorch · Hugging Face · LangChain · Ollama · Qdrant</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Data Science</span><span>NLP</span><span>Deep Learning</span><span>XAI</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <span class="timeline-date">Jul 2020 – Jan 2021</span>
+              <span class="timeline-type work">Work</span>
+            </div>
+            <h3>Programmer Analyst Trainee</h3>
+            <p class="timeline-company"><i class="bx bx-buildings"></i> Cognizant Technology Solutions · India</p>
+            <ul class="timeline-bullets">
+              <li>Optimised large-scale SQL queries — backend runtime ↓ <strong>30%</strong></li>
+              <li>Supported .NET (C#) and React projects for a US telecom client</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>SQL</span><span>C# / .NET</span><span>React</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <span class="timeline-date">Jul 2016 – Jun 2020</span>
+              <span class="timeline-type edu">Education</span>
+            </div>
+            <h3>B.Tech. in Computer Science &amp; Engineering</h3>
+            <p class="timeline-company"><i class="bx bx-graduation"></i> Graphic Era University, India · Specialisation: Big Data Analytics</p>
+            <ul class="timeline-bullets">
+              <li>Java EE Student Management System (MVC architecture)</li>
+              <li>ML mini-project on Iris classification</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Java</span><span>Big Data</span><span>ML</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Work</p>
+        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- NeuroGraph XR — featured -->
+        <div class="project-card featured" data-animate>
+          <div class="project-glow"></div>
+          <div class="project-header">
+            <div class="project-icon"><i class="bx bx-network-chart"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/ayush009/NeuroGraph-XR" target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="bx bxl-github"></i>
+              </a>
+            </div>
+          </div>
+          <span class="project-label">Featured</span>
+          <h3>NeuroGraph XR</h3>
+          <p class="project-sub">3D/VR AI Learning Platform</p>
+          <p class="project-desc">Interactive 3D graph of 88 AI concepts with neural-network explorer and Windows VR mode. Graph-based retrieval highlights concepts and passes facts to Llama 3.2 3B via a local voice tutor (Whisper + offline fallback).</p>
+          <div class="project-tech">
+            <span>Godot</span><span>OpenXR</span><span>Python</span><span>Ollama</span><span>Whisper</span><span>LLM</span>
+          </div>
+        </div>
+
+        <!-- PlainSpeak -->
+        <div class="project-card" data-animate>
+          <div class="project-glow"></div>
+          <div class="project-header">
+            <div class="project-icon"><i class="bx bx-microphone"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/ayush009/PlainSpeak" target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="bx bxl-github"></i>
+              </a>
+            </div>
+          </div>
+          <h3>PlainSpeak</h3>
+          <p class="project-sub">Clinical Care Intelligence Platform</p>
+          <p class="project-desc">Full-stack platform that transcribes consultations and generates PDF-grounded discharge summaries. Speaker diarisation + caregiver Q&amp;A assistant. Deployed via Docker on Render (CI/CD).</p>
+          <div class="project-tech">
+            <span>GPT-4o</span><span>Gemini</span><span>Groq</span><span>Docker</span><span>FastAPI</span>
+          </div>
+        </div>
+
+        <!-- DriveWorth -->
+        <div class="project-card" data-animate>
+          <div class="project-glow"></div>
+          <div class="project-header">
+            <div class="project-icon"><i class="bx bx-car"></i></div>
+            <div class="project-links">
+              <a href="https://used-car-price-prediction-25u64zprg295v29cp2nruw.streamlit.app/" target="_blank" rel="noopener" aria-label="Live Demo">
+                <i class="bx bx-link-external"></i>
+              </a>
+              <a href="https://github.com/ayush009/used-car-price-prediction" target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="bx bxl-github"></i>
+              </a>
+            </div>
+          </div>
+          <h3>DriveWorth</h3>
+          <p class="project-sub">Used-Car Price Prediction · R² = 0.91</p>
+          <p class="project-desc">XGBoost / RandomForest / CatBoost ensemble with owner-correction logic, SHAP explainability, live INR→EUR FX rates, and polished Streamlit UI on Cloud.</p>
+          <div class="project-tech">
+            <span>XGBoost</span><span>CatBoost</span><span>SHAP</span><span>Streamlit</span>
+          </div>
+        </div>
+
+        <!-- Cura -->
+        <div class="project-card" data-animate>
+          <div class="project-glow"></div>
+          <div class="project-header">
+            <div class="project-icon"><i class="bx bx-heart"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/ayush009" target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="bx bxl-github"></i>
+              </a>
+            </div>
+          </div>
+          <h3>Cura</h3>
+          <p class="project-sub">AI-Powered Learning Support · Nursing Education</p>
+          <p class="project-desc">End-to-end RAG pipeline grounding LLM answers in PDF course material via semantic search. Adaptive quizzes, case studies, AI-guided flows with voice input and multilingual support.</p>
+          <div class="project-tech">
+            <span>RAG</span><span>LangChain</span><span>Qdrant</span><span>Multilingual</span>
+          </div>
+        </div>
+
+        <!-- NLP Classifier -->
+        <div class="project-card" data-animate>
+          <div class="project-glow"></div>
+          <div class="project-header">
+            <div class="project-icon"><i class="bx bx-brain"></i></div>
+            <div class="project-links">
+              <a href="https://nlp-feedback-analyzer-qfb7bs2p97snmj86n6mwcg.streamlit.app/" target="_blank" rel="noopener" aria-label="Live Demo">
+                <i class="bx bx-link-external"></i>
+              </a>
+              <a href="https://github.com/ayush009/nlp-feedback-analyzer" target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="bx bxl-github"></i>
+              </a>
+            </div>
+          </div>
+          <h3>36 Questions NLP Classifier</h3>
+          <p class="project-sub">Text Classification · Streamlit App</p>
+          <p class="project-desc">TF-IDF + MultinomialNB &amp; RandomForest to predict speakers' responses. Full evaluation suite with accuracy, confusion matrices, and classification reports.</p>
+          <div class="project-tech">
+            <span>TF-IDF</span><span>MultinomialNB</span><span>RandomForest</span><span>Streamlit</span>
+          </div>
+        </div>
+
+        <!-- Explainable AI -->
+        <div class="project-card" data-animate>
+          <div class="project-glow"></div>
+          <div class="project-header">
+            <div class="project-icon"><i class="bx bx-analyse"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/ayush009/Explainable-ai-GradCam" target="_blank" rel="noopener" aria-label="GitHub">
+                <i class="bx bxl-github"></i>
+              </a>
+            </div>
+          </div>
+          <h3>Explainable AI for Vision</h3>
+          <p class="project-sub">Computer Vision · Grad-CAM / RISE / SHAP</p>
+          <p class="project-desc">Visual interpretations for deep CNNs improving transparency in image classification. Research-grade cluster setup with stakeholder-ready reporting and saliency heatmaps.</p>
+          <div class="project-tech">
+            <span>Grad-CAM</span><span>RISE</span><span>SHAP</span><span>PyTorch</span><span>CNN</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Toolkit</p>
+        <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group" data-animate>
+          <h3 class="skill-group-title"><i class="bx bx-code-alt"></i> Languages</h3>
+          <div class="skill-pills">
+            <span>Python</span><span>SQL</span><span>Java</span><span>C# / .NET</span>
+          </div>
+        </div>
+        <div class="skill-group" data-animate>
+          <h3 class="skill-group-title"><i class="bx bx-brain"></i> ML / AI</h3>
+          <div class="skill-pills">
+            <span>PyTorch</span><span>scikit-learn</span><span>Hugging Face</span><span>LangChain</span><span>Ollama</span><span>LLM Evaluation</span><span>Grad-CAM / SHAP</span>
+          </div>
+        </div>
+        <div class="skill-group" data-animate>
+          <h3 class="skill-group-title"><i class="bx bx-data"></i> Data &amp; Viz</h3>
+          <div class="skill-pills">
+            <span>Pandas</span><span>NumPy</span><span>NetworkX</span><span>Matplotlib</span><span>Streamlit</span><span>Tableau</span>
+          </div>
+        </div>
+        <div class="skill-group" data-animate>
+          <h3 class="skill-group-title"><i class="bx bx-server"></i> Backend &amp; Infra</h3>
+          <div class="skill-pills">
+            <span>FastAPI</span><span>Flask</span><span>Docker</span><span>AWS</span><span>Qdrant</span><span>MLflow</span><span>Git / GitLab</span>
+          </div>
+        </div>
+        <div class="skill-group" data-animate>
+          <h3 class="skill-group-title"><i class="bx bx-network-chart"></i> AI Concepts</h3>
+          <div class="skill-pills">
+            <span>Knowledge Graphs</span><span>RAG</span><span>Hallucination Control</span><span>NLP</span><span>Explainable AI</span><span>Computer Vision</span>
+          </div>
+        </div>
+        <div class="skill-group" data-animate>
+          <h3 class="skill-group-title"><i class="bx bx-globe"></i> Languages</h3>
+          <div class="skill-pills">
+            <span>English (Fluent)</span><span>German (A2)</span><span>Hindi (Native)</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- contact -->
+  <!-- ===== CONTACT ===== -->
   <section class="contact" id="contact">
-    <div class="contact-container">
-      <div class="contact-box">
-        <h2>Let's Work Together</h2>
-        <p class="desc">Practical AI, clear reporting, measurable impact. If that’s your vibe too, let’s talk.</p>
-        <div class="contact-detail">
-          <i class="bx bxs-envelope"></i>
-          <div class="detail">
-            <p>Email</p>
-            <p><a href="mailto:aayushjuyal0@gmail.com">aayushjuyal0@gmail.com</a></p>
-          </div>
-        </div>
-        <div class="contact-detail">
-          <i class="bx bxs-map"></i>
-          <div class="detail">
-            <p>Address</p>
-            <p>Braunschweig, Germany</p>
-          </div>
-        </div>
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Let's connect</p>
+        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
       </div>
 
-      <div class="contact-box">
-        <!-- ✅ Formspree (no JS needed). Replace abcdwxyz with your real form ID -->
-        <form id="contact-form" class="no-labels">
-          <div class="field-box">
-            <input name="name"    type="text"   placeholder="Full Name" required />
-            <input name="email"   type="email"  placeholder="Email Address" required />
-            <input name="subject" type="text"   placeholder="Subject" required />
-            <textarea id="cf-message" name="message" placeholder="Your Message" required></textarea>
-            <!-- Honeypot -->
-            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+      <div class="contact-wrap">
+        <div class="contact-info" data-animate>
+          <p class="contact-blurb">
+            Looking for a working student or intern who ships real AI — not just notebooks?
+            I build graph-grounded LLM systems, RAG pipelines, and explainable AI
+            with measurable, verifiable results.
+          </p>
+
+          <div class="contact-links">
+            <a href="mailto:aayushjuyal0@gmail.com" class="contact-link">
+              <div class="contact-link-icon"><i class="bx bxl-gmail"></i></div>
+              <div>
+                <span class="contact-link-label">Email</span>
+                <span class="contact-link-val">aayushjuyal0@gmail.com</span>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/ayushjuyal1" target="_blank" rel="noopener" class="contact-link">
+              <div class="contact-link-icon"><i class="bx bxl-linkedin"></i></div>
+              <div>
+                <span class="contact-link-label">LinkedIn</span>
+                <span class="contact-link-val">linkedin.com/in/ayushjuyal1</span>
+              </div>
+            </a>
+            <a href="https://github.com/ayush009" target="_blank" rel="noopener" class="contact-link">
+              <div class="contact-link-icon"><i class="bx bxl-github"></i></div>
+              <div>
+                <span class="contact-link-label">GitHub</span>
+                <span class="contact-link-val">github.com/ayush009</span>
+              </div>
+            </a>
+            <div class="contact-link no-link">
+              <div class="contact-link-icon"><i class="bx bxs-map"></i></div>
+              <div>
+                <span class="contact-link-label">Location</span>
+                <span class="contact-link-val">Braunschweig, Germany</span>
+              </div>
+            </div>
           </div>
-        
-          <button class="btn" type="submit">Send Message</button>
-          <p id="cf-status" style="margin-top:1rem;font-size:1.4rem;"></p>
+
+          <div class="work-auth">
+            <i class="bx bx-id-card"></i>
+            Work authorisation: <strong>20 hrs/week</strong> during semester &middot; <strong>Full-time</strong> during breaks
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" data-animate>
+          <div class="form-group">
+            <input type="text" name="name" placeholder="Your Name" required />
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Email Address" required />
+          </div>
+          <div class="form-group">
+            <input type="text" name="subject" placeholder="Subject" required />
+          </div>
+          <div class="form-group">
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+          </div>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+          <button type="submit" class="btn-primary full-width">
+            Send Message <i class="bx bx-send"></i>
+          </button>
+          <p id="cf-status"></p>
         </form>
-        
-        <script>
-        (() => {
-          const FORM_ID     = 'meorzvzg';                          // <-- your Formspree id
-          const ENDPOINT    = `https://formspree.io/f/${FORM_ID}`;
-          const THANKS_PAGE = 'thanks.html';                       // relative or absolute
-        
-          const form   = document.getElementById('contact-form');
-          const status = document.getElementById('cf-status');
-        
-          form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            status.textContent = 'Sending…';
-            status.className = '';
-        
-            try {
-              const data = new FormData(form);
-              const res  = await fetch(ENDPOINT, {
-                method: 'POST',
-                body: data,
-                headers: { 'Accept': 'application/json' }          // important for API response
-              });
-        
-              if (res.ok) {
-                window.location.href = THANKS_PAGE;                // client-side redirect (Free plan)
-                return;
-              }
-        
-              // Try to read error details
-              let msg = 'Submission failed';
-              try {
-                const json = await res.json();
-                msg = json?.error || json?.message || msg;
-              } catch {}
-              status.textContent = msg;                            // e.g., "Form not found"
-              status.className = 'error';
-        
-            } catch (err) {
-              status.textContent = 'Network error — please try again.';
-              status.className = 'error';
-            }
-          });
-        })();
-        </script>
-        
-        
-
-
-
-
-
-        <noscript>
-          <p style="margin-top:.8rem">JavaScript is disabled. The form still works via Formspree.</p>
-        </noscript>
       </div>
     </div>
   </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>Crafted with passion by <span class="gradient-text">Ayush Juyal</span> &middot; Braunschweig 2025</p>
+      <div class="footer-links">
+        <a href="mailto:aayushjuyal0@gmail.com" aria-label="Email"><i class="bx bxl-gmail"></i></a>
+        <a href="https://github.com/ayush009" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+        <a href="https://www.linkedin.com/in/ayushjuyal1" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
-
 </html>
